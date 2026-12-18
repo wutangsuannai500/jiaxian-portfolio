@@ -13,6 +13,7 @@ export interface Project {
   date: string
   role: string
   status: string
+  experience?: string
   summary: string
   intro: string[]
   tools: string[]
@@ -32,7 +33,8 @@ export const projects: Project[] = [
     category: 'AI 影视制片协作工具',
     date: '2026.11 — 至今',
     role: '独立产品项目 · 产品 / 设计 / 开发',
-    status: 'V1.7 · 本地工作台',
+    status: 'V1.7 · 在线体验版',
+    experience: './productiongraph/',
     summary: '剧本改了一句，谁要重画，哪一镜要等？从分镜实习中的交付问题出发，设计 AI 影视团队的协作工作台，并用六部剧本检验拆解与派单。',
     tools: ['Figma', 'Codex', 'MiniMax', 'DeepSeek', 'React', 'Python'],
     preview: './images/pg17/board.jpg',

@@ -18,6 +18,10 @@
 .pg-case p+p { margin-top:14px }
 .pg-case a { color:var(--blue); border-bottom:1px solid }
 .pg-case a svg { display:inline }
+.pg-try { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:22px }
+.pg-case .pg-try a { display:inline-block; padding:11px 17px; background:#1d1b16; color:#d4fa63; border:0; font-size:14px; font-weight:600 }
+.pg-case .pg-try a:hover { background:#d4fa63; color:#1d1b16 }
+.pg-try span { font-size:12px; color:#58544c; line-height:1.65 }
 .pg-case :is(small,dt,figcaption,.pg-note,.pg-key) {
   display:block; font:600 11px/1.6 'Courier New','Microsoft YaHei',monospace;
   text-transform:uppercase; letter-spacing:.1em;

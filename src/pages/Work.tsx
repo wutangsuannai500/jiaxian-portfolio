@@ -137,6 +137,12 @@ export default function Work() {
           >
             View project ↗
           </Link>
+          {p.experience && (
+            <a href={p.experience} target="_blank" rel="noopener noreferrer"
+              className="ml-4 inline-block bg-[#1d1b16] px-3 py-2 text-xs font-semibold text-[#d4fa63] hover:underline">
+              在线体验 ↗
+            </a>
+          )}
         </aside>
       </div>
 
