@@ -7,11 +7,11 @@ import { Coverage, ProductMap, QuestionBank } from './pgGuide'
 
 const roles = [
   {
-    name: '导演', image: 'cam8', caption: '剧本与版本 · 任务包和原文联动', detail: 'cam8', crop: [250, 510, 498, 215],
+    name: '导演', image: 'web-director', caption: '导演工作台 · 视频、美术、剧本', detail: 'cam8', crop: [250, 510, 498, 215],
     focus: 'PU008 · 从下摇至铁盒的镜头定位到原文证据',
     title: '这句改动，会让谁重做？',
     steps: [
-      ['定位原文', '导入剧本，让 AI 按场次拆出任务包。选中旧货市场的下摇镜头，右侧同步标出对应段落。'],
+      ['定位原文', '从剧本入口打开原文对照。选中旧货市场的下摇镜头，右侧同步标出对应段落。'],
       ['修改草稿', '改原文后，关联任务包进入待复核。制作人员仍按已发布版本工作。'],
       ['确认制作版', '先看改动影响哪些镜头、交期会推迟多久。导演确认制作版，调期另行确认。'],
     ]
@@ -37,23 +37,13 @@ const roles = [
     ]
   },
   {
-    name: '分镜', image: 'video-detail', caption: '分镜图 · PU004 的固定制作版与原文要求', detail: 'video-handoff', crop: [247, 542, 820, 315],
-    focus: '提示词对话 · 按当前任务调整景别、构图和光线',
-    title: '画这一镜，要对照哪一稿？',
-    steps: [
-      ['读镜头', '从可制作列表打开分镜图任务。例子里视频执行兼做分镜，任务仍单独标注为分镜图。'],
-      ['定画面', '对照绑定的制作版，读动作与画面要求。需要 AI 辅助时，在任务内选择平台、补充构图要求。'],
-      ['交分镜', '上传图片原件，提交导演审核。下游可从依赖项检查分镜是否已获批。'],
-    ]
-  },
-  {
-    name: '视频', image: 'videos', caption: '视频执行 · 336 项中，38 项可制作，298 项等待上游', detail: 'input', crop: [245, 248, 835, 185],
-    focus: 'PU001 · 头盔与分镜图均未批准，视频暂不能开工',
+    name: '视频', image: 'web-video', caption: '视频工作台 · 可制作的镜头和待批准的上游素材', detail: 'web-delivery', crop: [841, 295, 577, 480],
+    focus: 'PU001 · 提交视频时，可按需附上分镜图',
     title: '今天哪些镜头能开工？',
     steps: [
       ['分清状态', '先看可以制作的任务。切到等待上游，就能看见还缺哪一项输入。'],
-      ['检查素材', '进入任务详情查看参考资产和批准版，核对当前镜头依赖的分镜与美术原件。'],
-      ['交视频', '制作完成后上传视频原件。导演批准或退回，执行者从需要修改的队列继续处理。'],
+      ['检查素材', '进入任务详情查看参考资产和批准版，核对当前镜头所需的角色、场景和道具。'],
+      ['交视频', '视频人员自行决定是否使用分镜。需要时可以随视频附上分镜图，导演只审核这次视频交付。'],
     ]
   },
 ]
@@ -133,7 +123,7 @@ export default function ProductionGraph({project}: {project:Project}) {
         <p>我把分镜实习里反复核对的<mark>剧本、镜头与素材</mark>连进同一个任务包。改稿时，导演能看见影响范围，制片能预估交期，执行者知道手上该用哪一版。</p>
         {project.experience && <div className="pg-try">
           <a href={project.experience} target="_blank" rel="noopener noreferrer">在线体验 ProductionGraph ↗</a>
-          <span>任选一个岗位，看看导演如何改稿、制片如何排期，或美术如何交付。<br/>示例取自《下一班》前三场。改动只存本浏览器，体验版不调用云端 AI。</span>
+          <span>任选一个岗位，看看导演如何改稿、制片如何排期，或美术和视频人员如何交付。<br/>示例取自《下一班》前三场。改动只存本浏览器，体验版不调用云端 AI。</span>
         </div>}
         <button className="pg-eval-link" onClick={()=>jump('pg4')}>六剧本离线评测 · 131 题通过率 <b>57.3% → 94.7%</b><ArrowDown size={14}/></button>
       </div>
@@ -172,7 +162,7 @@ export default function ProductionGraph({project}: {project:Project}) {
       <ProductMap/>
     </section>
     <section id="pg1">
-      <Title no="03" name="岗位体验" title="一份剧本，五个岗位怎么接手？"/>
+      <Title no="03" name="岗位体验" title="一份剧本，四类岗位如何协作？"/>
       <Walkthrough/>
       <div className="pg-example">
         <div><small>Change preview / 改稿试算</small><h3>多做一天，为什么晚交三天？</h3>
@@ -223,7 +213,7 @@ export default function ProductionGraph({project}: {project:Project}) {
       <Title no="07" name="对比实验" title="哪一步真的改善了派单？"/>
       <p className="pg-lede">固定六部剧本的 46 个节选，用 DeepSeek Flash 运行拆解模块，按同一份 131 题标准比较。优化时看过主集，所以下面也单列复跑和新片段结果。</p>
       <div className="pg-variants">{[
-        ['A','现版模块','逐场提取，同名归并，视频默认等待分镜。','75'],
+        ['A','原版模块','逐场提取，同名归并，视频默认等待分镜。','75'],
         ['B','跨场复用','同片一起提取，镜头直接引用资产，视频可直接接手。','121'],
         ['C','宽松复核','让模型复核逐场和全局候选，接受后重新拆镜。','121'],
         ['D','证据复核','保留 B 的镜头，有依据才补项，再校正形态与运镜。','127'],

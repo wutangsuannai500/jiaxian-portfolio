@@ -65,7 +65,7 @@ body:has(.pg-case dialog[open]) { overflow:hidden }
 .pg-lines,.pg-three,.pg-example,.pg-sub,.pg-case .pg-sub { margin-top:clamp(36px,4vw,62px) }
 .pg-lines>div,.pg-example {border-top:3px solid #b9d65d; padding-top:18px}
 .pg-lines>div:first-child {border-color:var(--blue)}
-.pg-options {display:grid; grid-template-columns:repeat(5,1fr); border:var(--rule); margin-bottom:36px}
+.pg-options {display:grid; grid-template-columns:repeat(4,1fr); border:var(--rule); margin-bottom:36px}
 .pg-options button {font-size:18px;padding:14px 0}
 .pg-options button+button {border-left:var(--rule)}
 .pg-case button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
