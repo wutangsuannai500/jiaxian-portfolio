@@ -133,7 +133,7 @@ export default function ProductionGraph({project}: {project:Project}) {
         <p>我把分镜实习里反复核对的<mark>剧本、镜头与素材</mark>连进同一个任务包。改稿时，导演能看见影响范围，制片能预估交期，执行者知道手上该用哪一版。</p>
         {project.experience && <div className="pg-try">
           <a href={project.experience} target="_blank" rel="noopener noreferrer">在线体验 ProductionGraph ↗</a>
-          <span>免登录，切换岗位试试派单和审核。<br/>改动仅保存在本浏览器，体验版不调用云端 AI。</span>
+          <span>以导演进入《下一班》前三场，跟进一张道具图的交付。<br/>也可自建项目。改动只存本浏览器，体验版不调用云端 AI。</span>
         </div>}
         <button className="pg-eval-link" onClick={()=>jump('pg4')}>六剧本离线评测 · 131 题通过率 <b>57.3% → 94.7%</b><ArrowDown size={14}/></button>
       </div>
