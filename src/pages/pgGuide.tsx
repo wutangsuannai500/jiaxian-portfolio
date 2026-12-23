@@ -1,50 +1,58 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpenText, CalendarDays, Clapperboard, FileCheck2, Layers3, Users, Workflow } from 'lucide-react'
+import { BookOpenText, CalendarDays, Clapperboard, FileCheck2 } from 'lucide-react'
 import { measures } from './pgStudy'
 import { questions } from './pgQuestions'
 import './pgGuide.css'
 
+const profiles = [
+  {
+    role: '导演',
+    traits: '负责剧本定稿、镜头拆解和最终画面验收，创作过程中经常需要调整细节。',
+    needs: '希望改完剧本后，能一眼看清哪些镜头和素材会受影响，并集中审核交付结果。',
+    pain: '改稿后要人工逐镜核对，容易遗漏关联镜头，也难追踪每张图对应的是哪一版剧本。',
+  },
+  {
+    role: '制片',
+    traits: '负责统筹全组进度、按岗位分配任务并把控最终交付节点。',
+    needs: '希望清楚掌握每个岗位的排期与上下游依赖关系，提前预判延期风险。',
+    pain: '任务进度分散在各自手里，一旦上游改稿或延期，很难快速评估会对整组交期造成多大影响。',
+  },
+  {
+    role: '执行人员（美术 / 视频）',
+    traits: '按任务单制作角色、场景、道具图或生成视频，高度依赖上游提供的要求与参考图。',
+    needs: '希望打开列表就知道今天做什么、该参考哪一版已通过的素材，以及返工意见是什么。',
+    pain: '群文件版本混乱，经常分不清手里的图是“已通过的正式版”还是“被退回的草稿”，导致无效返工。',
+  },
+]
+
+export function UserProfiles() {
+  return <div className="pg-three pg-profiles">
+    {profiles.map(({role, traits, needs, pain}) => <div key={role}>
+      <h3>{role}</h3>
+      <dl>
+        <div><dt>特征</dt><dd>{traits}</dd></div>
+        <div><dt>需求</dt><dd>{needs}</dd></div>
+        <div><dt>痛点</dt><dd>{pain}</dd></div>
+      </dl>
+    </div>)}
+  </div>
+}
+
 const modules = [
-  [BookOpenText, '剧本与版本', '按场次拆出任务，对照原文修改，比较草稿与制作版。', '导演', '可回查原文的制作版'],
-  [CalendarDays, '制作计划', '按岗位和人员容量分配任务，沿依赖线检查交期冲突。', '制片', '负责人和交稿日'],
-  [Clapperboard, '我的任务', '查看镜头要求和参考图，确认接单，交付美术图或视频。视频可附分镜图。', '制作执行', '待审核原件'],
-  [FileCheck2, '交付与审核', '对照任务包验收。退回时记录修改意见，通过后供下游引用。', '导演 / 审核', '批准版或返工意见'],
+  [BookOpenText, '剧本与版本', '管理剧本原文与正式制作版。支持按场次拆解镜头任务，改稿时自动标出受影响的镜头，方便导演确认后再下发。', '导演'],
+  [CalendarDays, '制作计划', '统筹全组排期与派单。按岗位和人员空档分配任务与交稿日，上游变动时可提前试算顺延范围，辅助制片调整计划。', '制片'],
+  [Clapperboard, '任务与交付', '面向美术与视频人员的个人工作台。集中展示待办任务、镜头要求与上游已批准的参考素材，支持按单接单与提交成片。', '美术 / 视频'],
+  [FileCheck2, '资产与审核', '管理审核验收与版本沉淀。将“最新提交”与“已批准版”分开记录，支持对照任务要求记录返工意见，确保下游只引用正式通过的素材。', '导演 / 审核'],
 ] as const
 
 export function ProductMap() {
-  return <>
-    <div className="pg-modules">
-      {modules.map(([Icon,name,desc,who,out],i)=><div key={name}>
-        <header><small>0{i+1} / {who}</small><Icon strokeWidth={1.4} size={24}/></header>
-        <h3>{name}</h3><p>{desc}</p><b><ArrowRight size={15}/>{out}</b>
-      </div>)}
-    </div>
-    <div className="pg-blueprints">
-      <div>
-        <small>User needs / 用户与需求</small>
-        <h3>交接时，三类人各缺什么？</h3>
-        <dl>{[
-          ['导演','改稿后，哪些镜头需要重新确认？','在同一屏查看原文和任务包，发布前先检查影响。'],
-          ['制片','谁在等谁，什么时候能交？','从岗位看板追到上游，按人员空档预览调期。'],
-          ['执行者','今天画什么，哪一版能用？','美术和视频人员优先查看自己的任务、批准素材与退回意见。']
-        ].map(([role,need,action])=><div key={role}><dt>{role}</dt><dd><b>{need}</b><p>{action}</p></dd></div>)}</dl>
-      </div>
-      <div>
-        <small>Information architecture / 产品架构</small>
-        <h3>一份任务包，连起三层信息</h3>
-        <ol>{([
-          [Users,'工作入口','我的工作台 · 项目总览','按身份看到个人待办或整组进度。'],
-          [Workflow,'制作协作','镜头任务包','原文段号、制作版本、负责人、交期、前置素材和验收要求都跟着任务走。'],
-          [Layers3,'共享资料','剧本版本 · 资产库 · 交付记录','只把已批准的素材交给下游，保留旧版和修改记录。']
-        ] as const).map(([Icon,title,items,text])=><li key={title}><Icon size={21} strokeWidth={1.5}/><div><small>{title}</small><b>{items}</b><p>{text}</p></div></li>)}</ol>
-      </div>
-    </div>
-    <div className="pg-path">
-      <small>PU008 / 以旧货市场的一镜为例</small>
-      <ol>{['P48 · 从铁盒取出相机','导演确认下摇镜头','美术交铁盒与相机','视频引用批准版'].map((label,i)=><li key={label}>{i>0&&<ArrowRight size={16}/>}<span>{label}</span></li>)}</ol>
-      <p>如果相机的外观要求变了，先沿任务包找到引用它的镜头。导演决定哪些要重做，制片再看交期，执行者继续使用已确认的版本，直到新版正式下达。</p>
-    </div>
-  </>
+  return <div className="pg-modules">
+    {modules.map(([Icon, name, desc, who], i) => <div key={name}>
+      <header><small>0{i+1} / {who}</small><Icon strokeWidth={1.4} size={24}/></header>
+      <h3>{name}</h3>
+      <p>{desc}</p>
+    </div>)}
+  </div>
 }
 
 // 早期 48 题按原用例库的“能力”和“类型”交叉统计。每个非空格展示一题。

@@ -35,7 +35,7 @@ export const projects: Project[] = [
     role: '独立产品项目 · 产品 / 设计 / 开发',
     status: 'V1.7 · 在线体验版',
     experience: './productiongraph/',
-    summary: '剧本改了一句，谁要重画，哪一镜要等？从分镜实习中的交付问题出发，设计 AI 影视团队的协作工作台，并用六部剧本检验拆解与派单。',
+    summary: '面向中小型影视与 AI 短片团队的制片协作工具，将剧本、分镜任务、排期和交付素材连在同一工作台里，让改稿、派单与验收始终对齐同一版本。',
     tools: ['Figma', 'Codex', 'MiniMax', 'DeepSeek', 'React', 'Python'],
     preview: './images/pg17/board.jpg',
     intro: [],

@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Plus, X } from 'lucide-react'
+import { ArrowDown, Plus, X } from 'lucide-react'
 import type { Project } from '../data/projects'
 import { measures } from './pgStudy'
 import './ProductionGraph.css'
-import { Coverage, ProductMap, QuestionBank } from './pgGuide'
+import { Coverage, ProductMap, QuestionBank, UserProfiles } from './pgGuide'
 
 const roles = [
   {
@@ -119,8 +119,8 @@ export default function ProductionGraph({project}: {project:Project}) {
         <div className="pg-id"><em>{project.no}</em><small>{project.titleEn}</small></div>
         <h1>{project.title}</h1>
         <p>{project.category} / {project.status}</p>
-        <h2>剧本改了一句，<br/>谁要重画，哪一镜要等？</h2>
-        <p>我把分镜实习里反复核对的<mark>剧本、镜头与素材</mark>连进同一个任务包。改稿时，导演能看见影响范围，制片能预估交期，执行者知道手上该用哪一版。</p>
+        <h2>让剧本、任务与交付<br/>对齐同一版本</h2>
+        <p>面向中小型影视与 AI 短片团队的制片协作工具，把<mark>剧本、镜头任务、排期和交付素材</mark>连在同一个工作台里，让改稿、派单和验收都能对齐同一版本。</p>
         {project.experience && <div className="pg-try">
           <a href={project.experience} target="_blank" rel="noopener noreferrer">在线体验 ProductionGraph ↗</a>
           <span>任选一个岗位，看看导演如何改稿、制片如何排期，或美术和视频人员如何交付。<br/>示例取自《下一班》前三场。改动只存本浏览器，体验版不调用云端 AI。</span>
@@ -131,34 +131,32 @@ export default function ProductionGraph({project}: {project:Project}) {
     </header>
     <nav className="pg-index" aria-label="项目章节">
       {[
-        ['pg0','产品概览'],['pg-map','功能架构'],['pg1','岗位体验'],['pg2','评测设计'],
-        ['pg-bank','评测题库'],['pg3','失败案例'],['pg4','对比实验'],['pg5','结果与边界']
+        ['pg0','产品概览'],['pg-map','产品设计'],['pg1','岗位体验'],['pg4','AI 验证与迭代']
       ].map(([id,name],i)=>
         <button key={id} onClick={()=>jump(id)}><small>0{i+1}</small>{name}<ArrowDown size={14}/></button>)}
     </nav>
     <section id="pg0">
-      <Title no="01" name="产品概览" title="让每份交付都能追溯到剧本原文"/>
+      <Title no="01" name="产品概览" title="产品背景"/>
       <div className="pg-two pg-intro">
-        <div><small>Background / 产品背景</small><h3>导演改完稿，我还要再核对三份东西。</h3>
-          <p>2026 年暑期，我在第七大道·辉夜工作室做分镜实习生。参与一部多分支互动影游时，我用 Storyboard Pro 按场次和分支维护镜号，按导演批注修改分镜 PDF，再向制作人同步进度。</p>
-          <p>跟制片审核外包美术和 AI 动画时，我得把剧本、分镜和交付素材放在一起，逐镜查缺项。只看最新文件，很难判断一张图是还没做、没找到，还是已经被退回。</p>
+        <div>
+          <p>随着 AI 视频工具普及，短片与互动影游的制作门槛降低，越来越多团队从“个人尝试”走向“多人协作”。一部片子推进过程中，团队不仅要频繁改剧本，还要同步管理镜头任务、美术与视频素材、排期进度以及审核版本。</p>
+          <p>但在实际制作（包括我在第七大道·辉夜工作室的分镜实习经历）中，剧本、分镜、聊天反馈和交付素材往往分散在文档、网盘和微信群里，很容易出现任务漏派、执行人员用错旧版素材、改稿后排期失控等问题。因此，本项目希望通过一个轻量化协作工作台，将剧本内容与下游制作任务直接绑定，降低团队沟通与核对成本，提升整体交付效率。</p>
         </div>
         <div><dl>{[['项目时间',project.date],['我的角色',project.role],['负责内容','用户访谈、流程设计、交互原型、AI 评测'],['交付','V1.7 单机角色工作台 · 离线实验档案']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div className="pg-tools">{project.tools.map(t=><small key={t}>{t}</small>)}</div></div>
       </div>
-      <div className="pg-two pg-lines">
-        <div><small>Research / 用户痛点</small><h3>“没做”和“找不到”，处理方式不同</h3>
-          <p>我把五组访谈材料按制作环节整理。创作者反复找旧内容，制片需要确认哪版通过，传统剧组的临时改稿还会牵动采购与走位。大家缺的是从一次变更追到受影响工作的路径。</p></div>
-        <div><small>Goals / 产品目标</small><h3>让每次交接都有明确的下一步</h3>
-          <ul className="pg-goals">
-            <li><b>少漏派</b>让导演从每个镜头查回原文，确认角色和道具是否齐全。</li>
-            <li><b>少用错版</b>分开保存最新提交与批准版，执行者能直接找到可用素材。</li>
-            <li><b>提前发现延期</b>让制片在改稿发布前，看清受影响的任务和交稿日。</li>
-          </ul></div>
-      </div>
+      <header className="pg-title pg-sub"><small>User profiles</small><h2>用户画像</h2></header>
+      <UserProfiles/>
     </section>
     <section id="pg-map">
-      <Title no="02" name="产品功能与架构" title="从剧本到审核，四个环节如何衔接？"/>
+      <Title no="02" name="产品设计" title="产品目标"/>
+      <ol className="pg-goals">
+        <li>搭建完整的 AI 影视制片协作工作台基础框架，打通从剧本拆解到审核交付的主流程</li>
+        <li>通过角色化与模块化设计，覆盖改稿同步、排期派单、素材交付和审核验收四个高频场景</li>
+        <li>降低团队跨岗位核对与沟通门槛，减少任务漏派、用错版本和临时延期风险</li>
+        <li>结合 AI 辅助剧本拆解与离线评测优化，完成产品设计、交互原型及可体验版本搭建</li>
+      </ol>
+      <header className="pg-title pg-sub"><small>Product map</small><h2>功能架构</h2></header>
       <ProductMap/>
     </section>
     <section id="pg1">
@@ -171,82 +169,61 @@ export default function ProductionGraph({project}: {project:Project}) {
         <Shot file="impact" label="制作影响 / 发布制作版和调整日期分开确认" crop={[410,288,850,465]}/>
       </div>
     </section>
-    <section id="pg2">
-      <Title no="04" name="评测设计" title="AI 拆出的任务，团队能直接接手吗？"/>
-      <Coverage/>
-      <div className="pg-two">
-        <div><small>Field feedback / 导演实评</small><h3>两份派单，导演都要求调整</h3>
-          <p>我先请一名导演对两个片段说明交付要求，再看同稿的两份历史输出摘要。跨场转白只要近景和市场两帧驱动一段视频，系统却分别拆出 6 段和 5 段，两次都没有让同一视频引用两帧。</p>
-          <p>第二段里，导演要看两种动作视角和人物站位全景，系统却为同一台相机建了两项美术任务。两份输出都需要调整。我据此把“能否派单”拆成六项可核对的能力。</p></div>
-        <div><small>Sampling / 正式评测集</small><h3>六部短片，173 道题</h3>
-          <p>五份 DOCX 加项目内一份 24 场标准剧本，部分含 AI 创作文本。我针对易错情节选出 46 个片段，用 131 道题诊断剧本拆解。另留 6 个片段做 18 道单段提取题，排期另设 24 道规则题。</p>
-          <p>同一段可以出多道题。复跑不增加题量，早期 48 条 AI 生成练习和两段导演实评都单列。三类实验分别计分。</p></div>
-      </div>
-      <div className="pg-three">
-        <div><small>Evidence / 找依据</small><h3>先分清谁说的</h3><p>剧本写明的动作和机位按段号取证。导演新增的宇航服要求，只在提供该指令后检查。E115 按导演确认的切点判，其他拆镜题采用建议拍法。</p></div>
-        <div><small>Reference / 做答案</small><h3>给每一题写验收条件</h3><p>AI 根据原文、导演反馈和制作假设编写参考答案，记录段号、目标、允许表达与证据。基线启动后、批量判分前锁定主集答案，新段在请求前锁定。未做第二人盲标。</p></div>
-        <div><small>Scoring / 算通过率</small><h3>要求全部满足才得 1 分</h3><p>程序先查证据，再比对身份、镜号、词组、岗位或依赖。每题等权，通过数除以总题数。复核发现两处等价表达被误判，统一放宽匹配后重算所有组，B 从 119 变为 121。</p></div>
-      </div>
-    </section>
-    <section id="pg-bank">
-      <Title no="05" name="评测题库" title="六项能力，各自测到哪一步？"/>
-      <QuestionBank/>
-    </section>
-    <section id="pg3">
-      <Title no="06" name="Bad cases / 失败案例" title="一台相机拆成两份，两只药瓶却合成一份"/>
-      <div className="pg-two pg-contrast">
-        <div><small>E110 / 同物异名</small><h3>相机应该合并</h3>
-          <div className="pg-trace"><span>P48 老式机械相机</span><span>P55 相机</span></div>
-          <p>取出和按快门是连续动作。原版按名字各建一档，美术可能重复制作。改版让两个段落指向一台相机，仍保留各自的动作和外观证据。</p>
-          <b>原版未过 → 改版 3 次均通过</b></div>
-        <div><small>E090 / 同名异物</small><h3>药瓶应该分开</h3>
-          <div className="pg-trace"><span>P42 阿贵的空药瓶</span><span>P130 年轻人的空药瓶</span></div>
-          <p>两件道具都叫空药瓶，但持有人不同。原版把它们当成同一件。改版依持有人和出现段落分别建档，同一持有人手里的小药瓶变空仍沿用原档。</p>
-          <b>原版未过 → 改版 3 次均通过</b></div>
-      </div>
-      <div className="pg-two pg-lines">
-        <div><small>Reference / 已有做法</small><h3>先看成熟工作流怎么组织素材</h3><p>我对照 <a href="https://github.com/HBAI-Ltd/Toonflow-app/blob/master/packages/skills/v118workflow/SKILL.md" target="_blank" rel="noreferrer">Toonflow 的制作流程 <ArrowUpRight size={14}/></a>，借鉴全剧复用资产和多参考图的思路。把同片节选放在一起提取，让视频执行按镜头选参考，导演指定的首尾帧单独保留。实验只测试自己的实现。</p></div>
-        <div><small>My iteration / 自己的改动</small><h3>合并之前，回到原文核对</h3><p>宽松复核曾把账本和音箱误挂到白布。我保留原来的镜头，只补逐场有证据、名称与段落都对得上的道具。身份统一，形态按段落保留。跨段运镜接回落幅，证据不够就留给人判断。</p></div>
-      </div>
-    </section>
     <section id="pg4">
-      <Title no="07" name="对比实验" title="哪一步真的改善了派单？"/>
-      <p className="pg-lede">固定六部剧本的 46 个节选，用 DeepSeek Flash 运行拆解模块，按同一份 131 题标准比较。优化时看过主集，所以下面也单列复跑和新片段结果。</p>
-      <div className="pg-variants">{[
-        ['A','原版模块','逐场提取，同名归并，视频默认等待分镜。','75'],
-        ['B','跨场复用','同片一起提取，镜头直接引用资产，视频可直接接手。','121'],
-        ['C','宽松复核','让模型复核逐场和全局候选，接受后重新拆镜。','121'],
-        ['D','证据复核','保留 B 的镜头，有依据才补项，再校正形态与运镜。','127'],
-      ].map(([tag,name,desc,n])=><div key={tag}><small>{tag} / {name}</small><em>{n}<span> / 131</span></em><p>{desc}</p></div>)}</div>
-      <p className="pg-note">以上为各组首轮。A、B、C 各跑一次。D 固定输入、提示、模型与温度 0，独立运行三次。</p>
-      <Results/>
-      <h3 className="pg-sub">拆开改动，再做三组对照</h3>
-      <div className="pg-three pg-controls">
-        <div><small>L → G / 上下文</small><h3>道具 23 → 34 / 34</h3><p>同一资产提示，从逐场改为同片合看，角色仍为 26/30。道具改善明显，但上下文长度和请求分组一起变了。</p></div>
-        <div><small>T → B / 摄影指令</small><h3>摄影 23 → 23 / 23</h3><p>固定基础提示和资产，只加摄影指令。摄影保真已满分，未见额外收益。拆镜从 7/14 升到 10/14。</p></div>
-        <div><small>A → H / 派单规则</small><h3>岗位 12 → 18 / 18</h3><p>沿用 A 的依赖关系，只解除强制分镜前置。新增 6 题全部来自流程规则的改变，不能算成模型理解能力提升。</p></div>
+      <Title no="04" name="AI 验证与迭代" title="用 6 部短片剧本验证 AI 拆解与派单效果"/>
+      <h3>AI 直接拆剧本，容易出什么错？</h3>
+      <div className="pg-two pg-contrast">
+        <div>
+          <small>重复派单</small>
+          <h4>同一件道具被拆成两份</h4>
+          <div className="pg-trace"><span>老式机械相机</span><span>相机</span></div>
+          <p><b>原版</b>剧本先写“老式机械相机”，后文简称“相机”。AI 按名字建了两份资产，美术可能要做两遍。</p>
+          <p><b>优化后</b>两处描述指向同一台相机，合并为一份资产，保留两处原文依据。</p>
+        </div>
+        <div>
+          <small>信息错乱</small>
+          <h4>不同人的同名道具被合成一份</h4>
+          <div className="pg-trace"><span>阿贵的空药瓶</span><span>年轻人的空药瓶</span></div>
+          <p><b>原版</b>两个角色各拿着一个“空药瓶”。AI 把它们当成同一件道具，混淆了两人的道具信息。</p>
+          <p><b>优化后</b>按持有人和场次分别建档，美术能看清每个药瓶归谁、在哪一场出现。</p>
+        </div>
       </div>
-    </section>
-    <section id="pg5">
-      <Title no="08" name="结果与边界" title="同一套题，三轮都能答对多少题？"/>
-      <div className="pg-final">
-        <div><small>主集平均通过率 / 131 题</small><em>57.3% → 94.7%</em><h3>提高 37.4 个百分点</h3></div>
-        <div><p>基线通过 75 题。D 三轮分别通过 127、123、122 题，平均每轮多通过 49 题。首轮修正了 54 个错误，也让原本正确的 2 题退步。</p>
-        <p>三轮都通过的有 119 题，10 题波动，2 题一直未过。这是定向选取的离线模块题，不能据此推算节省了多少工时。</p></div>
-      </div>
+
+      <h3 className="pg-sub">从拆剧本到派单，我改了三步</h3>
       <div className="pg-three">
-        <div><small>新片段 / 单段提取</small><h3>8 → 15 / 18</h3><p>从这六部作品另取六段，只测单段提取。仍未认出女儿的姓名，也未通过舱体编号和信标状态两题。未验证跨作品泛化。</p></div>
-        <div><small>导演意见 / 配对实验</small><h3>0 → 6 / 6</h3><p>两个片段各跑三对，固定剧本和提示，仅改变是否加入导演意见。加入后六次都满足指定条件。只核对机位、参考帧等要求，未验收成片。</p></div>
-        <div><small>模拟排期 / 24 题</small><h3>14 → 24 / 24</h3><p>人员排期 6 → 12，变更联动 8 → 12。按自然日、固定执行人、单人单任务模拟。X11 中相机延期碰到视频人员已有工作，避开占用后末项由第 4 天改到第 6 天。</p></div>
+        <div><small>01</small><h4>合并同片上下文</h4>
+          <p>把同一部短片的各场戏放在一起看。即使道具换了叫法，AI 也能结合前后动作，认出它在另一场戏里出现过。</p></div>
+        <div><small>02</small><h4>回到原文核对证据</h4>
+          <p>合并资产或补充道具前，先核对剧本原文。依据不足时，留给导演确认，AI 暂不派单。</p></div>
+        <div><small>03</small><h4>理清岗位与依赖规则</h4>
+          <p>取消不必要的分镜前置要求。镜头所需的参考素材齐备后，视频人员就能直接开工。</p></div>
       </div>
-      <div className="pg-two pg-lines">
-        <div><small>Still open / 没解决的两题</small><h3>跨年龄认人，和一处切镜</h3>
-          <p>E002 连续三轮没把童年和成年认作同一人。E053 里，拧音量和远处攥手原本分在两镜，优化后却合到了一起。下一轮优先让导演确认这两类歧义，并把原本答对的题保留作回归检查。</p></div>
-        <div><small>In practice / 实际项目</small><h3>467 项都有了负责人和日期</h3>
-          <p>修复旧任务无法补派的问题后，项目内 467 项任务都已分配并排期。原定 2027 年 6 月底交付会有 141 项超期，截止日延至 11 月 30 日后才全部排下。分镜和视频共 336 项仍集中在一人手里。</p>
-          <p>目前还没有团队工时对照。下一步让执行者交叉使用两种流程，分别记录从接单到开工的分钟数、首次追问和返工次数，再判断实际节省。</p></div>
+
+      <h3 className="pg-sub">验证结果与当前边界</h3>
+      <div className="pg-final">
+        <div><small>6 部短片剧本 / 131 题离线评测通过率</small>
+          <em>57.3% → 94.7%</em>
+          <strong>三轮复测平均通过率较原版提升 37.4 个百分点</strong>
+          <p>单段提取和排期联动规则测试的通过率也有明显提升。</p>
+        </div>
+        <div>
+          <h4>哪些情况还要导演确认？</h4>
+          <p>AI 有时认不出童年和成年的角色是同一个人，少数镜头的切分也不稳定。这两类歧义优先交给导演确认。</p>
+          <h4>实际能省多少时间？</h4>
+          <p>下一步计划在真实团队中对照新旧流程，记录从接单到开工的用时，验证实际能节省多少时间。</p>
+        </div>
       </div>
-      <p className="pg-note">记录来源 2026.12.18 · 导演派单实评 01、六剧本评测 v1.1 逐题记录、V1.7 项目排期快照。截图为本地角色工作台，实验方案 D 单独离线验证。</p>
+
+      <details className="pg-appendix">
+        <summary>展开查看完整实验附录（覆盖矩阵、131 题题库与三轮复测明细）<Plus size={18} aria-hidden="true"/></summary>
+        <Coverage/>
+        <h3>131 题评测题库</h3>
+        <QuestionBank/>
+        <h3 className="pg-sub">原版与优化版的三轮复测明细</h3>
+        <p>使用 DeepSeek Flash 按同一套标准评分。原版 A 测试一次，通过 75 题。优化版 D 固定输入、提示和模型，温度设为 0，三轮分别通过 127、123、122 题。优化时已参考这套题，单段提取与排期测试另行计分。</p>
+        <Results/>
+        <p className="pg-note">记录来源 2026.12.18 · 导演派单实评 01、六剧本评测 v1.1 逐题记录、V1.7 项目排期快照。截图为本地角色工作台，实验方案 D 单独离线验证。</p>
+      </details>
     </section>
   </div>
 }
